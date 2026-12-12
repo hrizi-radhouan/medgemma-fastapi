@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedGemma AI Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>MedGemma AI</h2>
+        <p class="muted">Medical AI Research</p>
+        <nav>
+            <a href="#overview">Dashboard</a>
+            <a href="#ask">Ask MedGemma</a>
+            <a href="#evaluation">Evaluation</a>
+        </nav>
+        <p class="sidebar-footer">Local AI · Ollama</p>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Medical AI Dashboard</h1>
+                <p class="muted">Monitor and evaluate your MedGemma model</p>
+            </div>
+            <span class="status"><span class="status-dot"></span> API dashboard</span>
+        </header>
+
+        <section id="overview">
+            <div class="section-heading">
+                <h2>Overview</h2>
+                <button id="refreshBtn" class="secondary-btn">Refresh results</button>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <p>Total evaluated questions</p>
+                    <h2 id="totalQuestions">0</h2>
+                </article>
+                <article class="stat-card">
+                    <p>Successful evaluations</p>
+                    <h2 id="successfulQuestions">0</h2>
+                </article>
+                <article class="stat-card">
+                    <p>Average keyword coverage</p>
+                    <h2 id="averageScore">—</h2>
+                </article>
+            </div>
+        </section>
+
+        <section id="ask" class="panel">
+            <h2>Ask MedGemma</h2>
+            <p class="muted">Ask an educational medical question.</p>
+
+            <textarea id="questionInput"
+                placeholder="Example: What is the difference between Type 1 and Type 2 diabetes?"></textarea>
+
+            <button id="askBtn">Ask MedGemma</button>
+            <p id="askStatus" class="muted"></p>
+
+            <div id="answerBox" class="answer-box hidden">
+                <h3>Model response</h3>
+                <p id="modelName" class="muted"></p>
+                <pre id="answerText"></pre>
+                <p class="disclaimer">
+                    Educational information only. Not a medical diagnosis
+                    or a substitute for professional care.
+                </p>
+            </div>
+        </section>
+
+        <section id="evaluation" class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Model Evaluation</h2>
+                    <p class="muted">Run the questions in your evaluation dataset.</p>
+                </div>
+                <button id="runEvaluationBtn">Run evaluation</button>
+            </div>
+
+            <p id="evaluationStatus" class="muted"></p>
+
+            <div class="chart-container">
+                <canvas id="evaluationChart"></canvas>
+            </div>
+
+            <h3>Individual results</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Question</th>
+                            <th>Coverage</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTable">
+                        <tr>
+                            <td colspan="4">No evaluation results yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="detailBox" class="answer-box hidden">
+                <h3>Evaluation details</h3>
+                <h4>Model answer</h4>
+                <pre id="detailAnswer"></pre>
+                <h4>Matched expected points</h4>
+                <ul id="matchedPoints"></ul>
+                <h4>Missing expected points</h4>
+                <ul id="missingPoints"></ul>
+                <p class="disclaimer">
+                    Keyword coverage is a preliminary metric, not a measure
+                    of medical accuracy. Review answers manually.
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            MedGemma research prototype · Educational use only
+        </footer>
+    </main>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
